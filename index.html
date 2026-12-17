@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SENDLY - Відправлення посилок</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <script>
+        const form = document.getElementById('parcelForm');
+        const success = document.getElementById("success");
+
+form.addEventListener("submit", function(e) {
+    e.preventDefault();
+
+         if (!form.checkValidity()) {
+        form.reportValidity();
+        return;
+    }
+
+    form.style.display = "none";
+    success.style.display = "block";
+});
+    </script>
+
+    <div class="container">
+
+        <header>
+            <div class="logo">SEND<span>LY</span></div>
+            <nav>
+                <a href="#">Головна</a>
+                <a href="#">Допомога</a>
+                <a href="#">Мій кабінет</a>
+            </nav>
+        </header>
+
+        <h1>Створити відправлення</h1>
+    <p class="subtitle">
+        Заповніть дані — ми подбаємо про доставку вашої посилки.
+    </p>
+
+    <form id="parcelFrom">
+
+        <div class="content">
+
+            <div>
+
+                <div class="card">
+
+                    <h2>Служба доставки</h2>
+
+                    <div class="delivery">
+
+                        <label>
+                            <input type="radio" name="delivery" value="Нова пошта" required>
+                            <br>Нова пошта
+                        </label>
+
+                        <label>
+                            <input type="radio" name="delivery" value="Укрпошта">
+                            <br>Укрпошта
+                        </label>
+
+                        <label>
+                            <input type="radio" name="delivery" value="Meest">
+                            <br>Meest Пошта
+                        </label>
+
+                    </div>
+
+                    <h3>01. Відправник</h3>
+
+                     <div class="row">
+                        <div class="field">
+                            <label class="title">Ім'я</label>
+                            <input type="text" placeholder="Ваше ім'я" required>
+                        </div>
+
+                        <div class="field">
+                            <label class="title">Прізвище</label>
+                            <input type="text" placeholder="Ваше прізвище" required>
+                        </div>
+                    </div>
+
+                 <div class="row">
+                        <div class="field">
+                            <label class="title">Телефон</label>
+                            <input type="tel" placeholder="+380..." required>
+                        </div>
+
+                        <div class="field">
+                            <label class="title">Місто</label>
+                            <input type="text" placeholder="Місто" required>
+                        </div>
+                    </div>
+
+                    <label class="title">Адреса або відділення</label>
+                    <input type="text" placeholder="Адреса відправлення" required>
+
+                    <h3>02. Одержувач</h3>
+
+                    <div class="row">
+                        <div class="field">
+                            <label class="title">Ім'я</label>
+                            <input type="text" placeholder="Ім'я отримувача" required>
+                        </div>
+
+                        <div class="field">
+                            <label class="title">Прізвище</label>
+                            <input type="text" placeholder="Прізвище отримувача" required>
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="field">
+                            <label class="title">Телефон</label>
+                            <input type="tel" placeholder="+380..." required>
+                        </div>
+
+                        <div class="field">
+                            <label class="title">Місто</label>
+                            <input type="text" placeholder="Місто отримувача" required>
+                        </div>
+                    </div>
+
+                    <label class="title">Адреса або відділення</label>
+                    <input type="text" placeholder="Адреса отримувача" required>
+
+            </div>
+
+        </div>
+
+
+        <div class="card">
+
+            <h2>Деталі Посилки</h2>
+
+            <label class="title">Назва посилки</label>
+            <input type="text" placeholder="Що відправляєте?" required>
+
+            <div class="row">
+
+                        <div class="field">
+                            <label class="title">Вага (кг)</label>
+                            <input type="number" min="0.1" step="0.1" placeholder="0.5" required>
+                        </div>
+
+                        <div class="field">
+                            <label class="title">Вартість (грн)</label>
+                            <input type="number" min="0" placeholder="1000" required>
+                        </div>
+
+                    </div>
+
+                    <label class="title">Коментар</label>
+                    <textarea placeholder="Додаткова інформація..."></textarea>
+
+                    <h3>03. Оплата</h3>
+
+                    <label class="title">Спосіб оплати</label>
+
+                    <select required>
+                        <option value="">Оберіть оплату</option>
+                        <option>Оплата у відділенні</option>
+                        <option>Оплата при отриманні</option>
+                        <option>Онлайн через захищений сервіс</option>
+                    </select>
+
+                    <button type="submit">Оформити відправлення</button>
+
+                     <p class="note">
+                        Натискаючи кнопку, ви підтверджуєте
+                        правильність введених даних.
+                    </p>
+        </div>
+
+        </div>
+
+        </div>
+
+    </form>
+
+    <div class="card success" id="success">
+        <h2>✓ Заявку оформлено!</h2>
+        <p>Дякуємо, що обрали SENDLY.</p>
+    </div>
+
+    </div>
+</body>
+</html>
